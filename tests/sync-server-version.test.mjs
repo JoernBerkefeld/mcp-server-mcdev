@@ -9,6 +9,20 @@ import { pathToFileURL } from 'node:url';
 import { syncServerVersions } from '../scripts/sync-server-version.mjs';
 import { validateTempEnvironment } from '../dist/temp-environment.js';
 
+// A Git hook (e.g. pre-commit) exports the outer repository's index and directories; fixture
+// Git and npm processes must use their own temp repository instead.
+for (const key of [
+    'GIT_DIR',
+    'GIT_WORK_TREE',
+    'GIT_INDEX_FILE',
+    'GIT_OBJECT_DIRECTORY',
+    'GIT_ALTERNATE_OBJECT_DIRECTORIES',
+    'GIT_COMMON_DIR',
+    'GIT_PREFIX',
+]) {
+    delete process.env[key];
+}
+
 const pkg = {
     name: 'mcp-server-mcdev',
     version: '1.1.0',

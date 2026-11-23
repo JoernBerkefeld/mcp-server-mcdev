@@ -9,8 +9,11 @@ const workflow = fs
 test('MCP publication waits until npm serves the published version', () => {
     const steps = workflow.split(/^ {12}- /m).slice(1);
     // comment lines that introduce the next step belong to the text of this one
-    const publish = steps.findIndex((step) => /^run: npm publish\s*(?:\n\s*#.*)*\s*$/.test(step));
+    const publish = steps.findIndex((step) =>
+        step.startsWith('name: Publish exact version or skip if already published\n')
+    );
     assert.ok(publish !== -1, 'npm publication step exists');
+    assert.match(steps[publish], /npm\(\['publish', /);
     const wait = steps[publish + 1];
     assert.match(wait, /^name: Wait until the version is available on npm\n/);
     // polls the public registry for the exact version instead of sleeping for a fixed time
