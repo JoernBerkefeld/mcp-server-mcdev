@@ -60,7 +60,7 @@ test('catalog exactly covers installed command declarations, aliases, signatures
         REVIEWED_MCDEV_VERSION,
         'Review the newly installed mcdev version'
     );
-    assert.equal(REVIEWED_MCDEV_VERSION, '10.3.0');
+    assert.equal(REVIEWED_MCDEV_VERSION, '10.3.1');
     assert.deepEqual(
         listCommands().map((command) => ({
             name: command.name,
@@ -88,7 +88,7 @@ test('source-text extraction sees added, removed, and changed aliases without ex
 
 test('every canonical name and alias resolves uniquely with immutable bounded execution coverage', () => {
     const names = new Set();
-    assert.equal(listCommands().length, 31);
+    assert.equal(listCommands().length, 32);
     assert.equal(listCommands().flatMap((command) => command.aliases).length, 26);
     assert.ok(Object.isFrozen(listCommands()));
     for (const command of listCommands()) {

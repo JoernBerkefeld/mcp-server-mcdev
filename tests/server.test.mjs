@@ -93,11 +93,11 @@ describe('release runtime contract', () => {
         }
     });
 
-    test('uses registry mcdev 10.3.0 and its SDK 4.0.2', () => {
-        assert.equal(pkg.dependencies.mcdev, '^10.3.0');
-        assert.equal(lock.packages[''].dependencies.mcdev, '^10.3.0');
-        assert.equal(lock.packages['node_modules/mcdev'].version, '10.3.0');
-        assert.equal(getBundledMcdevVersion(), '10.3.0');
+    test('uses registry mcdev 10.3.1 and its SDK 4.0.4', () => {
+        assert.equal(pkg.dependencies.mcdev, '^10.3.1');
+        assert.equal(lock.packages[''].dependencies.mcdev, '^10.3.1');
+        assert.equal(lock.packages['node_modules/mcdev'].version, '10.3.1');
+        assert.equal(getBundledMcdevVersion(), '10.3.1');
         const require = createRequire(import.meta.url);
         const mcdevRequire = createRequire(require.resolve('mcdev'));
         const sdkPackage = JSON.parse(
@@ -106,7 +106,7 @@ describe('release runtime contract', () => {
                 'utf8'
             )
         );
-        assert.equal(sdkPackage.version, '4.0.2');
+        assert.equal(sdkPackage.version, '4.0.4');
         for (const entry of Object.values(lock.packages)) {
             assert.notEqual(entry.link, true);
             if (entry.resolved) assert.match(entry.resolved, /^https:\/\//);

@@ -54,7 +54,7 @@ test('command catalog tools expose reviewed declarations only', { timeout: 30_00
                 assert.notEqual(response.isError, true);
                 const entries = JSON.parse(response.content[0].text);
                 assert.deepEqual(entries, listCommands());
-                assert.equal(entries.length, 31);
+                assert.equal(entries.length, 32);
                 const { tools } = await client.listTools();
                 for (const entry of entries) {
                     if (entry.execution.nativeRunner) {

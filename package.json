@@ -3,7 +3,7 @@
     "version": "2.2.0",
     "mcpName": "io.github.JoernBerkefeld/mcp-server-mcdev",
     "description": "Native mcdev workflows through AI: retrieve, build, deploy, command discovery and offline SFMC DevTools documentation.",
-    "author": "JÃƒÂ¶rn Berkefeld",
+    "author": "Jörn Berkefeld",
     "license": "MIT",
     "repository": {
         "type": "git",
@@ -57,7 +57,7 @@
     },
     "dependencies": {
         "@modelcontextprotocol/sdk": "^1.31.0",
-        "mcdev": "^10.3.0",
+        "mcdev": "^10.3.1",
         "zod": "^4.4.3"
     },
     "engines": {

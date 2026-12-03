@@ -46,6 +46,7 @@ test('core coverage uses canonical catalog names, excluding account commands and
         'init',
         'upgrade',
         'reloadBUs',
+        'clearSessions',
         'delete',
         'execute',
         'node',

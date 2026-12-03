@@ -1,19 +1,19 @@
 /** Partial mcdev 10.1.1 source review only; no native modules or hooks are loaded. */
 const sourceReferences = Object.freeze(
     [
-        ['mcdev/lib/cli.js', 443, "['build'],"],
-        ['mcdev/lib/cli.js', 541, "['buildTemplate <BU> [TYPE] [KEY] [MARKET]', 'bt'],"],
-        ['mcdev/lib/cli.js', 622, "['buildDefinition <BU> [TYPE] [FILENAME] [MARKET]', 'bd'],"],
-        ['mcdev/lib/index.js', 1226, 'static async build('],
+        ['mcdev/lib/cli.js', 455, "['build'],"],
+        ['mcdev/lib/cli.js', 553, "['buildTemplate <BU> [TYPE] [KEY] [MARKET]', 'bt'],"],
+        ['mcdev/lib/cli.js', 635, "['buildDefinition <BU> [TYPE] [FILENAME] [MARKET]', 'bd'],"],
+        ['mcdev/lib/index.js', 1236, 'static async build('],
         [
             'mcdev/lib/index.js',
-            1317,
+            1327,
             'static async buildTemplate(businessUnit, selectedTypes, keyArr, marketArr, filter) {',
         ],
-        ['mcdev/lib/index.js', 1498, 'static async _reRetrieve('],
+        ['mcdev/lib/index.js', 1508, 'static async _reRetrieve('],
         [
             'mcdev/lib/index.js',
-            1547,
+            1557,
             'static async buildDefinition(businessUnit, selectedTypes, nameArr, marketArr) {',
         ],
         [
@@ -34,18 +34,18 @@ const sourceReferences = Object.freeze(
         ['mcdev/lib/Builder.js', 325, 'static async purgeDeployFolder(businessUnit) {'],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            393,
+            401,
             'static async buildTemplate(retrieveDir, templateDir, key, templateVariables) {',
         ],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            2306,
+            2360,
             'static async buildDefinition(templateDir, targetDir, templateName, variables) {',
         ],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            2961,
-            'static async validation(method, originalItem, targetDir) {',
+            3072,
+            'static async validation(method, originalItem, targetDir, codeSource) {',
         ],
         [
             'mcdev/lib/util/validations.js',
@@ -59,7 +59,7 @@ const sourceReferences = Object.freeze(
 
 const shared = {
     status: 'partial-source-review' as const,
-    reviewedVersion: '10.3.0' as const,
+    reviewedVersion: '10.3.1' as const,
     markets:
         'For standalone template/definition commands, positional MARKET wins over --market. Builder merges market objects in array order, with later values winning; first market __clone__ skips substitutions. CLI --metadata combos replace positional TYPE and KEY/FILENAME selection.',
     destinations:
@@ -74,10 +74,10 @@ const shared = {
 const bulkSourceReferences = Object.freeze([
     ...sourceReferences,
     ...[
-        ['mcdev/lib/cli.js', 702, "['buildDefinitionBulk <LISTNAME> [TYPE] [FILENAME]', 'bdb'],"],
+        ['mcdev/lib/cli.js', 716, "['buildDefinitionBulk <LISTNAME> [TYPE] [FILENAME]', 'bdb'],"],
         [
             'mcdev/lib/index.js',
-            1592,
+            1602,
             'static async buildDefinitionBulk(listName, selectedTypes, nameArr) {',
         ],
         [
@@ -90,7 +90,7 @@ const bulkSourceReferences = Object.freeze([
         [
             'mcdev/lib/util/util.js',
             229,
-            'checkAndPrepareTypeKeyCombo(selectedTypes, keyArr, commandName) {',
+            "checkAndPrepareTypeKeyCombo(selectedTypes, keyArr, commandName = '') {",
         ],
     ].map(([file, line, anchor]) =>
         Object.freeze({ file: String(file), line: Number(line), anchor: String(anchor) })
@@ -102,10 +102,10 @@ const templateSourceReferences = Object.freeze([
     ...[
         [
             'mcdev/lib/index.js',
-            1027,
+            1037,
             'static async addDependentCbReferences(businessUnit, typeKeyList) {',
         ],
-        ['mcdev/lib/index.js', 1124, 'static async addDependencies(businessUnit, typeKeyList) {'],
+        ['mcdev/lib/index.js', 1134, 'static async addDependencies(businessUnit, typeKeyList) {'],
         [
             'mcdev/lib/index.js',
             539,
@@ -123,28 +123,28 @@ const templateSourceReferences = Object.freeze([
         ],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            554,
+            562,
             'static async getCbReferenceKeys(keyArr, retrieveDir, findAssetKeys) {',
         ],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            576,
+            584,
             'static async replaceCbReferenceLoop(metadataMap, retrieveDir, findAssetKeys) {',
         ],
-        ['mcdev/lib/metadataTypes/MetadataType.js', 2667, 'static async getDependentFiles('],
+        ['mcdev/lib/metadataTypes/MetadataType.js', 2722, 'static async getDependentFiles('],
         [
             'mcdev/lib/metadataTypes/Asset.js',
-            371,
+            458,
             "const uri = '/asset/v1/content/assets/query' + (loadShared ? '?scope=shared' : '');",
         ],
         [
             'mcdev/lib/metadataTypes/Asset.js',
-            3155,
+            3260,
             'static async replaceCbReference(item, retrieveDir, findAssetKeys) {',
         ],
         [
             'mcdev/lib/metadataTypes/Asset.js',
-            3345,
+            3450,
             'static async getCbReferenceKeys(keyArr, retrieveDir, findAssetKeys) {',
         ],
         [

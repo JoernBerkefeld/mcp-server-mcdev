@@ -1,7 +1,7 @@
 import { BUILD_EFFECTS } from './build-effects.js';
 
 /** Factual declaration inventory; never imports or executes the mcdev CLI. */
-export const REVIEWED_MCDEV_VERSION = '10.3.0' as const;
+export const REVIEWED_MCDEV_VERSION = '10.3.1' as const;
 export const COMMAND_CATALOG_SOURCE = 'mcdev/lib/cli.js' as const;
 
 /** Static host routing guidance, not executable tools or connected-server availability. */
@@ -116,7 +116,7 @@ const deltaEffects = Object.freeze({
     sourceReferences: Object.freeze([
         Object.freeze({
             file: 'mcdev/lib/cli.js',
-            line: 777,
+            line: 792,
             anchor: "['createDeltaPkg [commitrange]', 'cdp'],",
         }),
         Object.freeze({
@@ -126,7 +126,7 @@ const deltaEffects = Object.freeze({
         }),
         Object.freeze({
             file: 'mcdev/lib/util/devops.js',
-            line: 133,
+            line: 131,
             anchor: 'async getDeltaList(properties, range, saveToDeployDir, filterPathsCSV, commitHistory) {',
         }),
         Object.freeze({
@@ -136,23 +136,23 @@ const deltaEffects = Object.freeze({
         }),
         Object.freeze({
             file: 'mcdev/lib/util/devops.js',
-            line: 514,
+            line: 512,
             anchor: 'async buildDeltaDefinitions(properties, range, diffArr, commitHistory) {',
         }),
         Object.freeze({
             file: 'mcdev/lib/util/devops.js',
-            line: 747,
+            line: 745,
             anchor: '_generateDeleteInstructions(delta, sourceMarket, properties, targetMlName) {',
         }),
-        Object.freeze({ file: 'mcdev/lib/index.js', line: 1226, anchor: 'static async build(' }),
+        Object.freeze({ file: 'mcdev/lib/index.js', line: 1236, anchor: 'static async build(' }),
         Object.freeze({
             file: 'mcdev/lib/index.js',
-            line: 1498,
+            line: 1508,
             anchor: 'static async _reRetrieve(',
         }),
         Object.freeze({
             file: 'mcdev/lib/index.js',
-            line: 1592,
+            line: 1602,
             anchor: 'static async buildDefinitionBulk(listName, selectedTypes, nameArr) {',
         }),
         Object.freeze({
@@ -186,13 +186,13 @@ const cloneEffects = Object.freeze({
     sourceReferences: Object.freeze([
         ...BUILD_EFFECTS.build.sourceReferences,
         ...[
-            ['mcdev/lib/cli.js', 382, "['clone'],"],
+            ['mcdev/lib/cli.js', 394, "['clone'],"],
             [
                 'mcdev/lib/index.js',
-                1204,
+                1214,
                 'static async clone(businessUnitTemplate, businessUnitDefinition, typeKeyCombo) {',
             ],
-            ['mcdev/lib/index.js', 2485, 'static metadataToTypeKey('],
+            ['mcdev/lib/index.js', 2497, 'static metadataToTypeKey('],
             [
                 'mcdev/lib/util/cli.js',
                 156,
@@ -277,36 +277,37 @@ const nativeExecution = Object.freeze({
 const declarations: readonly (readonly [signature: string, line: number, ...aliases: string[]])[] =
     [
         ['retrieve [BU] [TYPE] [KEY]', 21, 'r'],
-        ['deploy [BU] [TYPE] [KEY]', 94, 'd'],
-        ['init [credentialsName]', 253],
-        ['join', 265],
-        ['reloadBUs [credentialsName]', 270, 'rb', 'refreshBUs'],
-        ['badKeys [BU]', 283],
-        ['document <BU> <TYPE>', 296, 'doc'],
-        ['delete <BU> [TYPE] [KEY]', 316, 'del'],
-        ['resolveId <BU> <TYPE> <ID>', 353, 'rid'],
-        ['clone', 382],
-        ['build', 443],
-        ['buildTemplate <BU> [TYPE] [KEY] [MARKET]', 541, 'bt'],
-        ['buildDefinition <BU> [TYPE] [FILENAME] [MARKET]', 622, 'bd'],
-        ['buildDefinitionBulk <LISTNAME> [TYPE] [FILENAME]', 702, 'bdb'],
-        ['selectTypes', 754, 'st'],
-        ['explainTypes', 763, 'et'],
-        ['createDeltaPkg [commitrange]', 777, 'cdp'],
-        ['getFilesToCommit <BU> <TYPE> <KEY>', 844, 'fc'],
-        ['refresh <BU> [TYPE] [KEY]', 868, 're'],
-        ['execute <BU> [TYPE] [KEY]', 902, 'exec', 'start', 'resume'],
-        ['publish <BU> [TYPE] [KEY]', 956, 'activate'],
-        ['validate <BU> [TYPE] [KEY]', 1003],
-        ['schedule <BU> [TYPE] [KEY]', 1044, 'sched'],
-        ['pause <BU> [TYPE] [KEY]', 1092, 'p'],
-        ['stop <BU> [TYPE] [KEY]', 1140],
-        ['audit <BU>', 1188],
-        ['fixKeys <BU> [TYPE] [KEY]', 1217, 'fx'],
-        ['replaceContentBlock', 1286, 'rcb'],
-        ['describeSoap <TYPE>', 1358, 'describe', 'soap'],
-        ['migrate [BU]', 1382],
-        ['upgrade', 1396, 'up'],
+        ['deploy [BU] [TYPE] [KEY]', 95, 'd'],
+        ['init [credentialsName]', 255],
+        ['join', 267],
+        ['reloadBUs [credentialsName]', 272, 'rb', 'refreshBUs'],
+        ['clearSessions', 285],
+        ['badKeys [BU]', 294],
+        ['document <BU> <TYPE>', 307, 'doc'],
+        ['delete <BU> [TYPE] [KEY]', 327, 'del'],
+        ['resolveId <BU> <TYPE> <ID>', 365, 'rid'],
+        ['clone', 394],
+        ['build', 455],
+        ['buildTemplate <BU> [TYPE] [KEY] [MARKET]', 553, 'bt'],
+        ['buildDefinition <BU> [TYPE] [FILENAME] [MARKET]', 635, 'bd'],
+        ['buildDefinitionBulk <LISTNAME> [TYPE] [FILENAME]', 716, 'bdb'],
+        ['selectTypes', 769, 'st'],
+        ['explainTypes', 778, 'et'],
+        ['createDeltaPkg [commitrange]', 792, 'cdp'],
+        ['getFilesToCommit <BU> <TYPE> <KEY>', 859, 'fc'],
+        ['refresh <BU> [TYPE] [KEY]', 883, 're'],
+        ['execute <BU> [TYPE] [KEY]', 918, 'exec', 'start', 'resume'],
+        ['publish <BU> [TYPE] [KEY]', 973, 'activate'],
+        ['validate <BU> [TYPE] [KEY]', 1021],
+        ['schedule <BU> [TYPE] [KEY]', 1063, 'sched'],
+        ['pause <BU> [TYPE] [KEY]', 1112, 'p'],
+        ['stop <BU> [TYPE] [KEY]', 1161],
+        ['audit <BU>', 1210],
+        ['fixKeys <BU> [TYPE] [KEY]', 1239, 'fx'],
+        ['replaceContentBlock', 1309, 'rcb'],
+        ['describeSoap <TYPE>', 1381, 'describe', 'soap'],
+        ['migrate [BU]', 1405],
+        ['upgrade', 1419, 'up'],
     ];
 
 const catalog: readonly CommandCatalogEntry[] = Object.freeze(

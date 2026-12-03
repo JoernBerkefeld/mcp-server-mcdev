@@ -46,7 +46,7 @@ function fixture(t) {
         path.join(runtime, 'package.json'),
         JSON.stringify({
             name: 'mcdev',
-            version: '10.3.0',
+            version: '10.3.1',
             type: 'module',
             bin: { mcdev: 'lib/cli.js' },
         })

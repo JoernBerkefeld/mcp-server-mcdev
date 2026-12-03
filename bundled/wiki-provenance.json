@@ -1,87 +1,27 @@
 {
   "schemaVersion": 1,
   "source": {
-    "revision": "bd838f79f78402a951de21167b2dfea2f6942344",
+    "revision": "9f6c2a8fd5fcbcf68ef169f89472daf5ecdb144f",
     "dirty": false,
     "localReviewStatus": "not-reviewed"
   },
-  "mcdevVersion": "10.3.0",
+  "mcdevVersion": "10.3.1",
   "pages": {
-    "02.-Getting-Started.md": "8058957990bf5bf7cc8d97db717d2482ae27777549b7cc0758ae37dba9c65819",
-    "03.-Updating-mcdev.md": "ce38013d02d935607b616fdad263b356677ceb0f2b41275186d1a63fd04c7a32",
+    "02.-Getting-Started.md": "2f83f8789b47bc983af5da8dd49a3ce044fd20689309df1be8ad6ce89347e3d9",
+    "03.-Updating-mcdev.md": "190223f56a5ac8a180b01532ad770b650eb7641df656f6a92a36d62f54d636e9",
     "03.a-~-Migrating-to-v10.md": "cf3b5f44c4cfc9bfd8d771cdac6f85864b428ea0c30d8911c74cb5495e72bd83",
-    "04.-Troubleshooting.md": "86f33fbef6255a73486f518ecb3bb8273c8149853b7fd1a65c0049a1ef359800",
+    "04.-Troubleshooting.md": "37d69a6898d940d81c448c5edb7650628d11882f8d4f8e4d368e4fafd5a9f6ef",
     "05.-Metadata-Type-Support.md": "056109385414d93ff74ac1a0fb11366fe76b9374c7b57b844cb811b9c239c4cb",
     "06.-Commands.md": "87f56aa147fec38bb74a99100d213de3e6d5f15c46d9df0d6f94d21bfc0adf90",
-    "06.a-~-Admin-Commands.md": "8d757d8237e320b9dbd6a263e2bc4267baaaf5f283e41fb3412f498bd048e1f0",
-    "06.b-~-Standard-Commands.md": "0a785f12c73b1e605f3371ab9586468594fba95f4107f255759a48522ae4ceb5",
-    "06.c-~-Templating-Commands.md": "c4e981b79cbf7b537079e528f36ebf20564248b3d55291a1b46aaf22fdd4d01e",
-    "06.d-~-Git-based-deployments-and-CICD.md": "aae9910a90c12d7dd3fb9b4b80ba89f426499e2a73e8cb95b2a3222ced89fdd4",
-    "07.-Advanced-Configuration.md": "cdd35244c66828019b0883cd819895188ef1deac5118edbf7786a8b108842939",
-    "08.-Metadata-specific-settings-&-options.md": "f62caea2114c1ab2c5a8bd5f064ab0931bffc78bc2e1ab07dc7cf716d8e67aa8",
-    "09.-Examples.md": "68096022e325f0901de01bc81bbc6ec8a3988bfcaf0cf6909c988f9fe602f7f1",
+    "06.a-~-Admin-Commands.md": "6682530abf082faabce45186dd16be88d373c8d7ea0e774dc24e54a4b3a9f031",
+    "06.b-~-Standard-Commands.md": "7d15458077aa4de2bd25b801bd71eec548c01bfa2badca694bede66217c8bce7",
+    "06.c-~-Templating-Commands.md": "8906a27f6e53ff6cbdda956947ec537edfd0d03731679156d6daf20865f78906",
+    "06.d-~-Git-based-deployments-and-CICD.md": "2df6d7da9a0069849f9a1eccb6140e52fe755f3dcc82738cee667c2bb69857f9",
+    "07.-Advanced-Configuration.md": "952afa24e8ca5e112b01f68bd56bea8e9c24c663697b14b17f35b512e931df05",
+    "08.-Metadata-specific-settings-&-options.md": "7f1dc3282907cfbd64029a2749323a7cf492e58fb4cfce6ad9c8514b4ee5bb79",
+    "09.-Examples.md": "fddb4220510693e40634df8b143a7782eef111672a66522edf439535fe6e3fa5",
     "10.-Contribute.md": "9636877140bb907b2d96e3156cf544ea8352d6c247c1026fbfde85cf25545264",
     "Home.md": "9dbe6ca30381125bc6d75485f85559d2ed53a8d6479deed55db7e8c94cc39689",
     "_Footer.md": "64e3be27b0e18da99f9524fe997c047e8f2546201a567b1a8151402a13a1ed09"
-  },
-  "localAnnotations": {
-    "basis": "Published wiki baseline hashes remain in pages; annotated bundled bytes are recorded separately. Ordinary builds retain both inventories.",
-    "releaseEvidence": "https://github.com/Accenture/sfmc-devtools/releases/tag/v10.1.1",
-    "pages": {
-      "02.-Getting-Started.md": {
-        "sourceSha256": "8058957990bf5bf7cc8d97db717d2482ae27777549b7cc0758ae37dba9c65819",
-        "bundledSha256": "50839d50edf3c11c93a25f8d9401873b418496b72911d23e6b65d7ed22c46083",
-        "status": "pending-extension-and-local-guidance-retained",
-        "reconciledReleasedFixes": []
-      },
-      "03.-Updating-mcdev.md": {
-        "sourceSha256": "ce38013d02d935607b616fdad263b356677ceb0f2b41275186d1a63fd04c7a32",
-        "bundledSha256": "4a2e3732c0d37efff9cad617503521389d45a857e4629049c35b88fef277aea2",
-        "status": "pending-extension-and-local-guidance-retained",
-        "reconciledReleasedFixes": []
-      },
-      "06.a-~-Admin-Commands.md": {
-        "sourceSha256": "8d757d8237e320b9dbd6a263e2bc4267baaaf5f283e41fb3412f498bd048e1f0",
-        "bundledSha256": "162563fae42e6e97002a56d9501966ba7a3ce49cfc8b136b0f366f17093d31c7",
-        "status": "pending-extension-and-local-guidance-retained",
-        "reconciledReleasedFixes": [
-          "10.1.1 initial push uses current branch"
-        ]
-      },
-      "06.c-~-Templating-Commands.md": {
-        "sourceSha256": "c4e981b79cbf7b537079e528f36ebf20564248b3d55291a1b46aaf22fdd4d01e",
-        "bundledSha256": "6d0f3f90c4c37d1bd8fe749e607b51f45f4bb18e6f9d852b48bab2d322132a3d",
-        "status": "local-behavior-corrections-retained",
-        "reconciledReleasedFixes": [
-          "10.1.1 boolean purge/no-purge parsing for clone and build"
-        ]
-      },
-      "06.d-~-Git-based-deployments-and-CICD.md": {
-        "sourceSha256": "aae9910a90c12d7dd3fb9b4b80ba89f426499e2a73e8cb95b2a3222ced89fdd4",
-        "bundledSha256": "33282808ea68c3ce41f104e8b78799b46fe6def4a73b2af4c99e00fea6ab9fd1",
-        "status": "pending-extension-and-local-guidance-retained",
-        "reconciledReleasedFixes": []
-      },
-      "07.-Advanced-Configuration.md": {
-        "sourceSha256": "cdd35244c66828019b0883cd819895188ef1deac5118edbf7786a8b108842939",
-        "bundledSha256": "cec1d2f026e72488c878051a3740e18cbda4ff31fae6241ebf4ea29da2d0ffcf",
-        "status": "local-behavior-corrections-retained",
-        "reconciledReleasedFixes": []
-      }
-    }
-  },
-  "refreshReconciliation": {
-    "03.-Updating-mcdev.md": {
-      "oldSha256": "2fe2a4e4c2dc053320a2e6ceb380c6b141cf849e9b8bcc82725f59dc30660cea",
-      "proposedSha256": "ce38013d02d935607b616fdad263b356677ceb0f2b41275186d1a63fd04c7a32"
-    },
-    "05.-Metadata-Type-Support.md": {
-      "oldSha256": "8236a241f811f4950e07a50f49fadf6ea77cbbed340bbbd9bb1fb2bf6ec2410a",
-      "proposedSha256": "056109385414d93ff74ac1a0fb11366fe76b9374c7b57b844cb811b9c239c4cb"
-    },
-    "08.-Metadata-specific-settings-&-options.md": {
-      "oldSha256": "9bbe3fc7f28c721c0cd79c2f936a8c3232864a4d153f1c18ed5b6a7bfd969f9a",
-      "proposedSha256": "f62caea2114c1ab2c5a8bd5f064ab0931bffc78bc2e1ab07dc7cf716d8e67aa8"
-    }
   }
 }
