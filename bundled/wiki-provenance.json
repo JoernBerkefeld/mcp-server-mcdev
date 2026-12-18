@@ -1,27 +1,27 @@
 {
   "schemaVersion": 1,
   "source": {
-    "revision": "9f6c2a8fd5fcbcf68ef169f89472daf5ecdb144f",
+    "revision": "dde524af3eb9433af5ad9c3a4147c90134fbc2b2",
     "dirty": false,
     "localReviewStatus": "not-reviewed"
   },
-  "mcdevVersion": "10.3.1",
+  "mcdevVersion": "10.3.2",
   "pages": {
-    "02.-Getting-Started.md": "2f83f8789b47bc983af5da8dd49a3ce044fd20689309df1be8ad6ce89347e3d9",
-    "03.-Updating-mcdev.md": "190223f56a5ac8a180b01532ad770b650eb7641df656f6a92a36d62f54d636e9",
-    "03.a-~-Migrating-to-v10.md": "cf3b5f44c4cfc9bfd8d771cdac6f85864b428ea0c30d8911c74cb5495e72bd83",
+    "02.-Getting-Started.md": "3c303ce5ae3a85b005e2b91c31a4b55619edbae4b01c80bd52f0bc1966266c99",
+    "03.-Updating-mcdev.md": "e875cd8c5ff6ab2043eccd2ac61e02ce82d1c0fef09b44da2747446094b707bc",
+    "03.a-~-Migrating-to-v10.md": "b2e1eed7c8891ae304bc494c69083650f40a134bfffd15a249516710ccee0fdd",
     "04.-Troubleshooting.md": "37d69a6898d940d81c448c5edb7650628d11882f8d4f8e4d368e4fafd5a9f6ef",
-    "05.-Metadata-Type-Support.md": "056109385414d93ff74ac1a0fb11366fe76b9374c7b57b844cb811b9c239c4cb",
+    "05.-Metadata-Type-Support.md": "4d9182b7843a768be91c7b1c74a9b4e95f8488af41412585faca9d9df7732612",
     "06.-Commands.md": "87f56aa147fec38bb74a99100d213de3e6d5f15c46d9df0d6f94d21bfc0adf90",
     "06.a-~-Admin-Commands.md": "6682530abf082faabce45186dd16be88d373c8d7ea0e774dc24e54a4b3a9f031",
-    "06.b-~-Standard-Commands.md": "7d15458077aa4de2bd25b801bd71eec548c01bfa2badca694bede66217c8bce7",
+    "06.b-~-Standard-Commands.md": "8dedc07ded89578823578655fe46e04077d848dc8912fb67cf8a204d0b559004",
     "06.c-~-Templating-Commands.md": "8906a27f6e53ff6cbdda956947ec537edfd0d03731679156d6daf20865f78906",
     "06.d-~-Git-based-deployments-and-CICD.md": "2df6d7da9a0069849f9a1eccb6140e52fe755f3dcc82738cee667c2bb69857f9",
-    "07.-Advanced-Configuration.md": "952afa24e8ca5e112b01f68bd56bea8e9c24c663697b14b17f35b512e931df05",
-    "08.-Metadata-specific-settings-&-options.md": "7f1dc3282907cfbd64029a2749323a7cf492e58fb4cfce6ad9c8514b4ee5bb79",
+    "07.-Advanced-Configuration.md": "b246b04e664203b3d8771061fb8e7a61c582c6fdd6cc648a228da281adcb6f39",
+    "08.-Metadata-specific-settings-&-options.md": "76e08eeb0fbec6b17f0f7b4fadef23b9ea59bebe2578fef50ced3b75b0cfb594",
     "09.-Examples.md": "fddb4220510693e40634df8b143a7782eef111672a66522edf439535fe6e3fa5",
     "10.-Contribute.md": "9636877140bb907b2d96e3156cf544ea8352d6c247c1026fbfde85cf25545264",
     "Home.md": "9dbe6ca30381125bc6d75485f85559d2ed53a8d6479deed55db7e8c94cc39689",
-    "_Footer.md": "64e3be27b0e18da99f9524fe997c047e8f2546201a567b1a8151402a13a1ed09"
+    "_Footer.md": "b1f18e2abd402f239589967b3ef7ff093dfeeffde10b89e131d953f9a43abade"
   }
 }

@@ -176,12 +176,15 @@ test('CLI selection precedence and market overlay ordering stay source-grounded'
 test('compound build cleanup and standalone purge differ without destination guard', () => {
     const compound = between(index, '    static async build(', '    static async buildTemplate(');
     contains(compound, [
-        "properties.directories.template = '.mcdev/template/';",
+        "const tempTemplateDir = '.mcdev/template/';",
+        'properties.directories.template = tempTemplateDir;',
+        'await removeTempTemplateDir();',
         "if (typeof Util.OPTIONS.purge !== 'boolean')",
         'Util.OPTIONS.purge = await confirm({',
         'default: true,',
         'await this.buildDefinitionBulk(marketDefinition[0], typeKeyCombo, null)',
-        'await File.remove(properties.directories.template);',
+        'await File.remove(tempTemplateDir);',
+        '} finally {',
         'properties.directories.template = templateDirBackup;',
     ]);
     assert.ok(!compound.includes('skipInteraction'));

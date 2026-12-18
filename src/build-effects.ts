@@ -4,16 +4,12 @@ const sourceReferences = Object.freeze(
         ['mcdev/lib/cli.js', 455, "['build'],"],
         ['mcdev/lib/cli.js', 553, "['buildTemplate <BU> [TYPE] [KEY] [MARKET]', 'bt'],"],
         ['mcdev/lib/cli.js', 635, "['buildDefinition <BU> [TYPE] [FILENAME] [MARKET]', 'bd'],"],
-        ['mcdev/lib/index.js', 1236, 'static async build('],
+        ['mcdev/lib/index.js', 1246, 'static async build('],
+        ['mcdev/lib/index.js', 1366, 'static async buildTemplate('],
+        ['mcdev/lib/index.js', 1561, 'static async _reRetrieve('],
         [
             'mcdev/lib/index.js',
-            1327,
-            'static async buildTemplate(businessUnit, selectedTypes, keyArr, marketArr, filter) {',
-        ],
-        ['mcdev/lib/index.js', 1508, 'static async _reRetrieve('],
-        [
-            'mcdev/lib/index.js',
-            1557,
+            1610,
             'static async buildDefinition(businessUnit, selectedTypes, nameArr, marketArr) {',
         ],
         [
@@ -23,28 +19,28 @@ const sourceReferences = Object.freeze(
         ],
         [
             'mcdev/lib/Builder.js',
-            113,
+            118,
             'static async buildTemplate(businessUnit, selectedType, keyArr, marketArr) {',
         ],
         [
             'mcdev/lib/Builder.js',
-            203,
+            208,
             'static async buildDefinition(businessUnit, selectedType, nameArr, marketArr) {',
         ],
-        ['mcdev/lib/Builder.js', 325, 'static async purgeDeployFolder(businessUnit) {'],
+        ['mcdev/lib/Builder.js', 330, 'static async purgeDeployFolder(businessUnit) {'],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            401,
+            409,
             'static async buildTemplate(retrieveDir, templateDir, key, templateVariables) {',
         ],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            2360,
+            2404,
             'static async buildDefinition(templateDir, targetDir, templateName, variables) {',
         ],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            3072,
+            3116,
             'static async validation(method, originalItem, targetDir, codeSource) {',
         ],
         [
@@ -59,7 +55,7 @@ const sourceReferences = Object.freeze(
 
 const shared = {
     status: 'partial-source-review' as const,
-    reviewedVersion: '10.3.1' as const,
+    reviewedVersion: '10.3.2' as const,
     markets:
         'For standalone template/definition commands, positional MARKET wins over --market. Builder merges market objects in array order, with later values winning; first market __clone__ skips substitutions. CLI --metadata combos replace positional TYPE and KEY/FILENAME selection.',
     destinations:
@@ -77,19 +73,19 @@ const bulkSourceReferences = Object.freeze([
         ['mcdev/lib/cli.js', 716, "['buildDefinitionBulk <LISTNAME> [TYPE] [FILENAME]', 'bdb'],"],
         [
             'mcdev/lib/index.js',
-            1602,
+            1655,
             'static async buildDefinitionBulk(listName, selectedTypes, nameArr) {',
         ],
         [
             'mcdev/lib/Builder.js',
-            243,
+            248,
             'static async buildDefinitionBulk(listName, type, nameArr) {',
         ],
-        ['mcdev/lib/Builder.js', 303, 'static async purgeDeployFolderList(listName) {'],
-        ['mcdev/lib/util/util.js', 184, 'verifyMarketList(mlName, properties) {'],
+        ['mcdev/lib/Builder.js', 308, 'static async purgeDeployFolderList(listName) {'],
+        ['mcdev/lib/util/util.js', 186, 'verifyMarketList(mlName, properties) {'],
         [
             'mcdev/lib/util/util.js',
-            229,
+            231,
             "checkAndPrepareTypeKeyCombo(selectedTypes, keyArr, commandName = '') {",
         ],
     ].map(([file, line, anchor]) =>
@@ -102,13 +98,13 @@ const templateSourceReferences = Object.freeze([
     ...[
         [
             'mcdev/lib/index.js',
-            1037,
+            1046,
             'static async addDependentCbReferences(businessUnit, typeKeyList) {',
         ],
-        ['mcdev/lib/index.js', 1134, 'static async addDependencies(businessUnit, typeKeyList) {'],
+        ['mcdev/lib/index.js', 1143, 'static async addDependencies(businessUnit, typeKeyList) {'],
         [
             'mcdev/lib/index.js',
-            539,
+            540,
             'static async #retrieveBU(cred, bu, selectedTypesArr, keys, changelogOnly) {',
         ],
         [
@@ -123,28 +119,28 @@ const templateSourceReferences = Object.freeze([
         ],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            562,
+            570,
             'static async getCbReferenceKeys(keyArr, retrieveDir, findAssetKeys) {',
         ],
         [
             'mcdev/lib/metadataTypes/MetadataType.js',
-            584,
+            592,
             'static async replaceCbReferenceLoop(metadataMap, retrieveDir, findAssetKeys) {',
         ],
-        ['mcdev/lib/metadataTypes/MetadataType.js', 2722, 'static async getDependentFiles('],
+        ['mcdev/lib/metadataTypes/MetadataType.js', 2766, 'static async getDependentFiles('],
         [
             'mcdev/lib/metadataTypes/Asset.js',
-            458,
+            464,
             "const uri = '/asset/v1/content/assets/query' + (loadShared ? '?scope=shared' : '');",
         ],
         [
             'mcdev/lib/metadataTypes/Asset.js',
-            3260,
+            3266,
             'static async replaceCbReference(item, retrieveDir, findAssetKeys) {',
         ],
         [
             'mcdev/lib/metadataTypes/Asset.js',
-            3450,
+            3456,
             'static async getCbReferenceKeys(keyArr, retrieveDir, findAssetKeys) {',
         ],
         [
@@ -154,7 +150,7 @@ const templateSourceReferences = Object.freeze([
         ],
         [
             'mcdev/lib/metadataTypes/DataExtension.js',
-            1589,
+            1633,
             'static async handleNotFoundDependencies(notFound) {',
         ],
     ].map(([file, line, anchor]) =>
@@ -167,7 +163,7 @@ export const BUILD_EFFECTS = Object.freeze({
         ...shared,
         inputs: 'CLI requires metadata, buFrom, marketFrom and marketTo; buTo is required by the implementation unless bulk is enabled. build requires valid types and nonempty key arrays, then builds templates before definitions. --bulk uses only marketTo[0] as a market-list name; bulk internals are deferred.',
         localRemoval:
-            'Temporarily redirects configured template to fixed project-relative .mcdev/template/. When templates exist, unset/nonboolean purge prompts with default yes, without a skipInteraction guard in this block. True purge delegates removal of deploy BU folders, independently of templateBuilds destinations; --no-purge skips that removal. After definition returns, File.remove deletes the temporary template tree, retrying on error, and restores configuration. This is not a run-owned/no-link-safe scratch directory; early aborts/errors do not establish guaranteed cleanup.',
+            'Temporarily redirects configured template to fixed project-relative .mcdev/template/ and File.remove deletes that tree, retrying once, before templates are built. When templates exist, unset/nonboolean purge prompts with default yes, without a skipInteraction guard in this block. True purge delegates removal of deploy BU folders, independently of templateBuilds destinations; --no-purge skips that removal. A finally block restores configuration and File.remove deletes the temporary template tree again, retrying once, also after early returns and errors; a failed final removal is only logged at debug level. This is not a run-owned/no-link-safe scratch directory; cleanup is attempted, not guaranteed.',
         retrieval:
             'Template stage calls _reRetrieve with alwaysAsk false when dependencies is not enabled; that helper retrieves only when retrieve is truthy, without its optional question on this path. Dependency and dependent-content-reference helpers are also called; their precise effects remain unknown. retrieve can replace local inputs from remote metadata. CLI exposes dependencies, retrieve, shareAsset, skipValidation and fix.',
     }),

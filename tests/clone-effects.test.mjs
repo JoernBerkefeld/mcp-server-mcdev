@@ -21,10 +21,10 @@ const effects = lookupCommand('clone').reviewedEffects;
 
 test('clone is an immutable version-pinned guidance record, not a new command or alias', () => {
     assert.equal(effects.reviewedVersion, JSON.parse(read('package.json')).version);
-    assert.equal(effects.reviewedVersion, '10.3.1');
+    assert.equal(effects.reviewedVersion, '10.3.2');
     assert.equal(effects.status, 'partial-source-review');
     assert.equal(listCommands().length, 32);
-    assert.equal(listCommands().flatMap((entry) => entry.aliases).length, 26);
+    assert.equal(listCommands().flatMap((entry) => entry.aliases).length, 27);
     assert.deepEqual(lookupCommand('clone').aliases, []);
     assert.equal(lookupCommand('bt'), lookupCommand('buildTemplate'));
     assert.equal(lookupCommand('clone').execution.status, 'partially-executable');
@@ -84,11 +84,12 @@ test('clone sentinel skips market substitutions, not transformations, hooks or c
     contains(compound, [
         'if (!bulk && !businessUnitDefinition)',
         '!Array.isArray(typeKeyCombo[type]) || typeKeyCombo[type].length === 0',
-        "properties.directories.template = '.mcdev/template/';",
+        "const tempTemplateDir = '.mcdev/template/';",
+        'properties.directories.template = tempTemplateDir;',
         "if (typeof Util.OPTIONS.purge !== 'boolean')",
         'Util.OPTIONS.purge = await confirm({',
         'default: true,',
-        'await File.remove(properties.directories.template);',
+        'await File.remove(tempTemplateDir);',
     ]);
     assert.ok(!compound.includes('skipInteraction'));
     assert.ok(!compound.includes('.deploy('));

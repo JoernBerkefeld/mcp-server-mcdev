@@ -15,7 +15,7 @@ const effects = lookupCommand('createDeltaPkg').reviewedEffects;
 // Any drift requires a source review; no mcdev module or handler is loaded here.
 test('reviewed effects are pinned to the installed version and exact native source anchors', () => {
     assert.equal(effects.reviewedVersion, JSON.parse(read('package.json')).version);
-    assert.equal(effects.reviewedVersion, '10.3.1');
+    assert.equal(effects.reviewedVersion, '10.3.2');
     assert.equal(effects.sourceReferences.length, 12);
     for (const { file, line, anchor } of effects.sourceReferences) {
         assert.ok(file.startsWith('mcdev/lib/'));
@@ -78,7 +78,7 @@ test('range precedence, native expansion, interactive selection and mapping key 
         'properties.options.deployment.branchSourceTargetMapping?.[range]'
     );
     const delta = devops.indexOf(
-        'await DevOps.getDeltaList(properties, range, false, sourceBU, commitHistory)'
+        'await DevOps.getDeltaList(\n                        properties,\n                        range,\n                        false,\n                        sourceBU,\n                        commitHistory\n                    )'
     );
     assert.ok(mapping > 0 && mapping < delta);
     assert.ok(
@@ -124,17 +124,18 @@ test('filesystem copy inputs, native removal, build outputs and deletion warning
     const deletionBlock = devops.slice(devops.indexOf('    _generateDeleteInstructions('));
     assert.ok(!deletionBlock.includes('mcdev.delete('));
     for (const fragment of [
-        "properties.directories.template = '.mcdev/template/';",
+        "const tempTemplateDir = '.mcdev/template/';",
+        'properties.directories.template = tempTemplateDir;',
         "if (typeof Util.OPTIONS.purge !== 'boolean')",
         'Util.OPTIONS.purge = await confirm({',
-        'await File.remove(properties.directories.template);',
+        'await File.remove(tempTemplateDir);',
         'await Builder.purgeDeployFolderList(listName);',
     ])
         assert.ok(index.includes(fragment), fragment);
     for (const fragment of [
         'properties.directories.templateBuilds',
         'this.retrieveDir,\n                                this.templateDir,',
-        'this.templateDir,\n                            this.targetDir,',
+        'this.templateDir,\n                                this.targetDir,',
         'properties.directories.deploy,',
         'await File.remove(deployDir);',
     ])

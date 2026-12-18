@@ -1,7 +1,7 @@
 import { BUILD_EFFECTS } from './build-effects.js';
 
 /** Factual declaration inventory; never imports or executes the mcdev CLI. */
-export const REVIEWED_MCDEV_VERSION = '10.3.1' as const;
+export const REVIEWED_MCDEV_VERSION = '10.3.2' as const;
 export const COMMAND_CATALOG_SOURCE = 'mcdev/lib/cli.js' as const;
 
 /** Static host routing guidance, not executable tools or connected-server availability. */
@@ -108,7 +108,7 @@ const deltaEffects = Object.freeze({
         'A truthy filter bypasses templating and prefixes comma-separated paths with the configured retrieve directory. Non-deleted, non-folder entries seed getFilesToCommit companion discovery. Copy destinations replace the configured retrieve prefix with deploy. The copy loop still attempts delta entries including missing/deleted paths; copying is not remote deletion.',
     localRemoval:
         'Filtered copy asks to empty selected deploy BU directories, default yes; skipInteraction removes them without that question. This branch does not consult purge, so no-purge is not a copy-mode cleanup guarantee. Templated build prompts for purge when unset, default yes, and purges target deploy BU directories when enabled; multiple mappings with explicit purge are purged up front. Native File.remove calls are not established as run-owned or no-link safe.',
-    build: 'Templated mode excludes delete entries and entries without a name, applies metaDataTypes.createDeltaPkg when it is an array, and delegates to mcdev.build with source market, target market list and source-list filters. Build uses .mcdev/template/, builds definitions into configured templateBuilds BU directories, and removes that temporary template tree afterward. Purge acts on deploy BU directories, which need not equal configured build destinations.',
+    build: 'Templated mode excludes delete entries and entries without a name, applies metaDataTypes.createDeltaPkg when it is an array, and delegates to mcdev.build with source market, target market list and source-list filters. Build empties and uses .mcdev/template/, builds definitions into configured templateBuilds BU directories, and removes that temporary template tree afterward. Purge acts on deploy BU directories, which need not equal configured build destinations.',
     reportsAndDeletions:
         'getDeltaList writes JSON and Markdown delta reports under logs when relevant changes exist. Missing current paths are labelled delete; these are not authoritative remote deletion requests. Templated mode generates warning text proposing mcdev delete commands (asset deletions limited to JSON owners); it does not execute those commands. Review deletion/key-change intent separately.',
     remoteAndHooks:
@@ -141,18 +141,18 @@ const deltaEffects = Object.freeze({
         }),
         Object.freeze({
             file: 'mcdev/lib/util/devops.js',
-            line: 745,
+            line: 769,
             anchor: '_generateDeleteInstructions(delta, sourceMarket, properties, targetMlName) {',
         }),
-        Object.freeze({ file: 'mcdev/lib/index.js', line: 1236, anchor: 'static async build(' }),
+        Object.freeze({ file: 'mcdev/lib/index.js', line: 1246, anchor: 'static async build(' }),
         Object.freeze({
             file: 'mcdev/lib/index.js',
-            line: 1508,
+            line: 1561,
             anchor: 'static async _reRetrieve(',
         }),
         Object.freeze({
             file: 'mcdev/lib/index.js',
-            line: 1602,
+            line: 1655,
             anchor: 'static async buildDefinitionBulk(listName, selectedTypes, nameArr) {',
         }),
         Object.freeze({
@@ -162,12 +162,12 @@ const deltaEffects = Object.freeze({
         }),
         Object.freeze({
             file: 'mcdev/lib/Builder.js',
-            line: 303,
+            line: 308,
             anchor: 'static async purgeDeployFolderList(listName) {',
         }),
         Object.freeze({
             file: 'mcdev/lib/Builder.js',
-            line: 325,
+            line: 330,
             anchor: 'static async purgeDeployFolder(businessUnit) {',
         }),
     ]),
@@ -189,10 +189,10 @@ const cloneEffects = Object.freeze({
             ['mcdev/lib/cli.js', 394, "['clone'],"],
             [
                 'mcdev/lib/index.js',
-                1214,
+                1223,
                 'static async clone(businessUnitTemplate, businessUnitDefinition, typeKeyCombo) {',
             ],
-            ['mcdev/lib/index.js', 2497, 'static metadataToTypeKey('],
+            ['mcdev/lib/index.js', 2553, 'static metadataToTypeKey('],
             [
                 'mcdev/lib/util/cli.js',
                 156,
@@ -203,7 +203,7 @@ const cloneEffects = Object.freeze({
                 236,
                 'async _selectBU(properties, credential, isCredentialOnly, allowAll) {',
             ],
-            ['mcdev/lib/util/util.js', 166, 'checkMarketList(marketArr, properties) {'],
+            ['mcdev/lib/util/util.js', 168, 'checkMarketList(marketArr, properties) {'],
         ].map(([file, line, anchor]) =>
             Object.freeze({ file: String(file), line: Number(line), anchor: String(anchor) })
         ),
@@ -296,7 +296,7 @@ const declarations: readonly (readonly [signature: string, line: number, ...alia
         ['createDeltaPkg [commitrange]', 792, 'cdp'],
         ['getFilesToCommit <BU> <TYPE> <KEY>', 859, 'fc'],
         ['refresh <BU> [TYPE] [KEY]', 883, 're'],
-        ['execute <BU> [TYPE] [KEY]', 918, 'exec', 'start', 'resume'],
+        ['execute <BU> [TYPE] [KEY]', 918, 'exec', 'start', 'resume', 'runOnce'],
         ['publish <BU> [TYPE] [KEY]', 973, 'activate'],
         ['validate <BU> [TYPE] [KEY]', 1021],
         ['schedule <BU> [TYPE] [KEY]', 1063, 'sched'],
